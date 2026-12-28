@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Unecho</string>
+    <string name="action_scan">Ler Reposts</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_logs">Logs</string>
+    <string name="status_ready">Pronto</string>
+</resources>
