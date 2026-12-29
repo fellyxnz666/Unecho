@@ -5,8 +5,21 @@ import android.webkit.*
 
 class Client(private val onError: () -> Unit, private val onCrash: () -> Unit) : WebViewClient() {
     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-        val url = request.url
-        if (url.scheme != "https") return true // bloqueia intent:, snssdk:, http
+        val url = request.url ?: return true
+        val scheme = url.scheme
+        // A WebView so aceita http:// e https://. Qualquer outro esquema
+        // (snssdk1233://, intent://, etc.) e bloqueado para evitar o
+        // net::ERR_UNKNOWN_URL_SCHEME. Quando o deep link do TikTok traz
+        // um redirect_url https, carregamos esse URL na propria WebView
+        // para que a navegacao continue em vez de travar em branco.
+        if (scheme != "http" && scheme != "https") {
+            val redirectUrl = url.getQueryParameter("redirect_url")
+                ?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+            if (redirectUrl != null) {
+                view.loadUrl(redirectUrl)
+            }
+            return true
+        }
         val host = url.host.orEmpty()
         if (host == "tiktok.com" || host.endsWith(".tiktok.com")) return false
         if (request.isForMainFrame && request.hasGesture())
