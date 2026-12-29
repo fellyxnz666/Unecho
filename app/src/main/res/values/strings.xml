@@ -1,0 +1,5 @@
+<resources>
+  <string name="offline">Sem conexão ou o TikTok não respondeu.</string>
+  <string name="retry">Tentar novamente</string>
+  <string name="old_webview">Atualize o Android System WebView na Play Store e abra o app de novo.</string>
+</resources>
